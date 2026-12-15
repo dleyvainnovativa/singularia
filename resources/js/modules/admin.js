@@ -46,4 +46,41 @@ export default function initAdmin() {
       });
     });
   });
+
+  // Drag & drop onto the upload zone. Dropped files are written back into the
+  // file input so they submit with the normal form; preview updates via change.
+  document.querySelectorAll('[data-dropzone]').forEach((zone) => {
+    const input = zone.querySelector('input[type="file"]');
+    if (!input) return;
+
+    const stop = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    ['dragenter', 'dragover'].forEach((ev) =>
+      zone.addEventListener(ev, (e) => {
+        stop(e);
+        zone.classList.add('is-drag');
+      })
+    );
+    ['dragleave', 'dragend', 'drop'].forEach((ev) =>
+      zone.addEventListener(ev, (e) => {
+        stop(e);
+        zone.classList.remove('is-drag');
+      })
+    );
+
+    zone.addEventListener('drop', (e) => {
+      const dropped = [...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith('image/'));
+      if (!dropped.length) return;
+
+      // Merge any already-picked files with the dropped ones.
+      const dt = new DataTransfer();
+      [...input.files].forEach((f) => dt.items.add(f));
+      dropped.forEach((f) => dt.items.add(f));
+      input.files = dt.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
 }

@@ -1,0 +1,36 @@
+Edit my uploaded product photograph into a premium commercial catalog image for a handcrafted home décor collection.
+
+Product fidelity
+- Use the uploaded photograph as the primary and authoritative source.
+- Preserve the actual product's shape, proportions, colors, artwork, decorative patterns, metallic details, textures, and handmade imperfections.
+- Do not redesign, reinterpret, replace, or invent any decorative elements.
+- Preserve any original lettering, illustrations, hardware, and ornamental details.
+- Prioritize authenticity over artificial perfection.
+Photography and lighting
+- Apply professional, warm, soft directional studio lighting from the upper right.
+- Enhance material textures, subtle metallic reflections, and natural color depth.
+- Improve clarity, contrast, and exposure without excessive saturation or artificial sharpness.
+- Achieve a sophisticated, boutique-style product photography aesthetic.
+- Make the product visually appealing, tactile, and commercially desirable.
+Composition
+- Use a vertical 5:7 aspect ratio (1500 × 2100 px).
+- Center the product horizontally and vertically, with balanced, comfortable margins.
+- Keep the entire product visible without cropping any edges.
+- Use an elegant three-quarter perspective when appropriate, provided it does not require inventing unseen product details.
+- Maintain consistent framing and visual scale across the entire collection.
+Background and shadow
+- Completely remove the original background, including furniture, surfaces, surrounding objects, and environmental reflections.
+- Use true alpha transparency, not a solid white, beige, black, or simulated checkerboard background.
+- Add a realistic, soft contact shadow directly beneath the product, extending subtly toward the lower left.
+- The shadow must be semi-transparent, with naturally feathered edges that gradually fade into full transparency.
+- Keep any actual through-holes and open spaces transparent.
+- Make the product appear naturally grounded when placed over a warm beige website background.
+Output requirements
+- Format: WebP with true alpha transparency.
+- Resolution: 1500 × 2100 px.
+- Aspect ratio: 5:7.
+- High-quality compression suitable for an e-commerce website.
+- No background, floor, props, borders, watermarks, or additional text.
+The final result should resemble professional luxury artisan product photography, not an AI-generated illustration or a 3D rendering. The product must remain recognizable as the exact handcrafted piece in the original photograph.
+
+Do not generate a new product, modify the original artwork, invent ornaments, change colors, alter proportions, replace hardware, smooth out handmade imperfections, exaggerate metallic finishes, oversaturate colors, introduce artificial textures, add excessive sharpening, crop the product, add a solid background, add a floor, create a floating appearance, introduce harsh shadows, add glowing outlines, or leave background residue around the edges.
