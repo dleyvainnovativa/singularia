@@ -1,0 +1,125 @@
+/* ===================================================================
+   Singularia · admin.css
+   Admin panel, skinned in the boutique brand (shares theme.css tokens:
+   ivory/green/gold, Cormorant + Jost). Bootstrap 5 provides grid,
+   spacing and form utilities; this file owns the brand layer.
+   =================================================================== */
+
+.admin-shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+
+/* ---- Sidebar ---- */
+.admin-sidebar{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.admin-brand{padding:22px 22px 18px;border-bottom:1px solid #ffffff1f}
+.admin-brand img{width:150px;height:auto}
+.admin-nav{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:2px}
+.admin-nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:8px;color:#e9e4d6;font-size:14px;transition:background .15s,color .15s}
+.admin-nav a i{width:18px;text-align:center;color:#d6c08d}
+.admin-nav a:hover{background:#ffffff14}
+.admin-nav a.active{background:#ffffff1f;color:#fff;font-weight:600}
+.admin-nav a.active i{color:var(--gold)}
+.admin-sidebar-foot{padding:14px 18px;border-top:1px solid #ffffff1f;font-size:12px;color:#c9c3b4}
+.admin-sidebar-foot a{color:#d6c08d}
+
+/* ---- Main column ---- */
+.admin-main{min-width:0;display:flex;flex-direction:column}
+.admin-topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,3vw,34px);background:var(--paper);border-bottom:1px solid var(--line)}
+.admin-topbar h1{font-size:clamp(26px,3vw,34px)}
+.admin-content{padding:clamp(18px,3vw,34px);flex:1}
+.admin-user{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--muted)}
+
+/* ---- Cards / panels ---- */
+.admin-card{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px #17372b0d;padding:clamp(16px,2.5vw,26px)}
+html[data-theme="dark"] .admin-card{background:var(--soft)}
+.admin-card + .admin-card{margin-top:20px}
+.admin-card h2{font-size:26px;margin-bottom:4px}
+.admin-card .card-sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+
+/* ---- Stat tiles (dashboard) ---- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+html[data-theme="dark"] .stat{background:var(--soft)}
+.stat .stat-num{font-family:var(--serif);font-size:40px;line-height:1}
+.stat .stat-label{color:var(--muted);font-size:13px;letter-spacing:.04em;margin-top:6px}
+
+/* ---- Tables ---- */
+.admin-table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table th,.admin-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.admin-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.admin-table tbody tr:hover{background:var(--soft)}
+.admin-table .thumb{width:52px;height:64px;object-fit:cover;background:var(--soft);border:1px solid var(--line)}
+.admin-table .row-actions{display:flex;gap:8px;justify-content:flex-end}
+.table-wrap{overflow-x:auto}
+
+/* ---- Buttons (extends .btn from theme.css) ---- */
+.btn-sm{padding:8px 14px;min-height:38px;font-size:13px}
+.btn-outline{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{background:var(--soft)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-gold:hover{background:#86662d}
+.btn-danger{background:#a8402f;border-color:#a8402f;color:#fff}
+.btn-danger:hover{background:#8c3425}
+.btn-icon{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--line);background:none;border-radius:8px;color:var(--ink)}
+.btn-icon:hover{background:var(--soft)}
+.btn-icon.danger:hover{background:#a8402f;border-color:#a8402f;color:#fff}
+
+/* ---- Forms ---- */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.form-field.col-span-2{grid-column:1 / -1}
+.form-field label{font-size:13px;font-weight:600;letter-spacing:.02em}
+.form-field .hint{font-size:12px;color:var(--muted)}
+.form-control,.form-field input[type=text],.form-field input[type=number],.form-field input[type=email],.form-field input[type=password],.form-field input[type=url],.form-field select,.form-field textarea{
+  width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;min-height:46px}
+html[data-theme="dark"] .form-control,html[data-theme="dark"] .form-field input,html[data-theme="dark"] .form-field select,html[data-theme="dark"] .form-field textarea{background:var(--soft)}
+.form-field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.form-control:focus,.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.form-actions{display:flex;gap:10px;align-items:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.field-error{color:#a8402f;font-size:12px}
+.form-field.has-error input,.form-field.has-error select,.form-field.has-error textarea{border-color:#a8402f}
+.check-row{display:flex;align-items:center;gap:10px}
+.check-row input{width:18px;height:18px}
+
+/* ---- Images manager ---- */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;margin-top:6px}
+.img-cell{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);position:relative}
+.img-cell img{width:100%;height:150px;object-fit:cover;display:block}
+.img-cell .img-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;font-size:12px}
+.img-cell.is-primary{outline:2px solid var(--gold);outline-offset:-2px}
+.img-preview{width:110px;height:138px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.img-preview-stack{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+/* ---- Badges ---- */
+.badge-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500}
+.badge-on{background:#e4efe4;color:#2f6b3c}
+.badge-off{background:#efe3e0;color:#9a4231}
+html[data-theme="dark"] .badge-on{background:#1f3a27;color:#8fd3a0}
+html[data-theme="dark"] .badge-off{background:#3a211c;color:#e0a295}
+
+/* ---- Auth (login) ---- */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;background:var(--ink);padding:24px}
+.auth-card{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(28px,4vw,42px);box-shadow:0 30px 80px #0005}
+.auth-card .auth-logo{width:170px;height:auto;margin:0 auto 22px;display:block}
+.auth-card h1{font-size:34px;text-align:center;margin-bottom:4px}
+.auth-card .auth-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+.auth-card .btn{width:100%;margin-top:6px}
+
+/* ---- Alerts ---- */
+.alert{padding:12px 16px;border-radius:8px;font-size:14px;border-left:3px solid var(--gold);background:var(--soft);margin-bottom:18px}
+.alert-danger{border-left-color:#a8402f}
+.alert ul{margin:6px 0 0;padding-left:18px}
+
+/* ---- Empty state ---- */
+.empty{text-align:center;color:var(--muted);padding:48px 20px}
+.empty i{font-size:34px;color:var(--line);display:block;margin-bottom:12px}
+
+/* ---- Responsive ---- */
+@media(max-width:860px){
+  .admin-shell{grid-template-columns:1fr}
+  .admin-sidebar{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto}
+  .admin-brand{border-bottom:0;border-right:1px solid #ffffff1f;padding:14px 18px}
+  .admin-brand img{width:120px}
+  .admin-nav{flex-direction:row;padding:8px}
+  .admin-nav a span{display:none}
+  .admin-sidebar-foot{display:none}
+  .form-grid{grid-template-columns:1fr}
+}

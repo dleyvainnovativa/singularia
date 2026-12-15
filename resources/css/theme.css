@@ -1,0 +1,107 @@
+/* ===================================================================
+   Singularia · theme.css
+   Public catalog styles (ported verbatim from the approved mockup)
+   + dark-theme tokens and theme-toggle, added for the Laravel build.
+   Bootstrap handles grid/spacing/utilities; this file owns the brand.
+   =================================================================== */
+
+:root{--paper:#faf8f2;--ink:#17372b;--muted:#66685d;--line:#d8d2c4;--gold:#9b7736;--soft:#eee9dd;--serif:'Cormorant Garamond',Georgia,serif;--sans:Jost,Arial,sans-serif;--header-h:86px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 22px)}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}img{display:block;max-width:100%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02}h1{font-size:clamp(52px,5.5vw,88px);letter-spacing:-.045em}h2{font-size:clamp(44px,5vw,73px);letter-spacing:-.035em}h3{font-size:28px}small,.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}.eyebrow{display:block;margin-bottom:15px}.wrap{width:min(1440px,100%);padding-inline:clamp(20px,5vw,80px);margin:auto}.top{font-size:10px;text-align:center;letter-spacing:.15em;background:var(--ink);color:var(--paper);padding:7px 12px}.header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:10}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:25px}.logo{width:180px;flex-shrink:0}.links{display:flex;gap:clamp(15px,2vw,31px);align-items:center;font-size:14px}.links a,.categorybar a{position:relative;white-space:nowrap;padding:14px 0}.links a:after,.categorybar a:after{content:'';position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s}.links a.active:after,.links a:hover:after,.categorybar a.active:after{transform:scaleX(1)}.links a:not(.active){color:var(--muted)}.contact-link{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}.contact-link i{font-size:21px}.categorybar{display:none}.icon-btn{display:grid;place-items:center;background:none;border:0;width:44px;height:44px;padding:0;font-size:21px;flex-shrink:0}.menu{display:none}.under{display:inline-flex;align-items:center;gap:16px;border-bottom:1px solid currentColor;padding:7px 0;font-weight:500;width:fit-content}.under:hover{color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--ink);color:var(--paper);padding:14px 23px;border:1px solid var(--ink);font-size:14px;transition:background .2s;min-height:48px}.btn:hover{background:#315541}.icon-diagonal{transform:rotate(-45deg);font-size:.85em;display:inline-block}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:clamp(25px,5vw,80px);padding-block:clamp(24px,3vw,42px) clamp(25px,3vw,42px)}.hero-copy{padding-block:12px}.hero-copy p{color:var(--muted);max-width:360px;margin:20px 0 24px;font-size:17px}.hero em{font-weight:400}.hero picture{display:block;overflow:hidden;background:var(--soft)}.hero picture img{width:100%;height:clamp(235px,25vw,345px);object-fit:cover;object-position:center}.hero-visual{position:relative}.hero-note{font-size:10px;color:var(--muted);display:block;text-align:right;margin-top:6px}.collection{padding-block:clamp(28px,3.5vw,52px);border-top:1px solid var(--line)}.collection-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.collection-head .eyebrow{color:var(--muted);margin-bottom:9px}.collection-head p{max-width:365px;color:var(--muted);font-size:15px}.collection-title{min-width:0}.count{font-size:12px;color:var(--muted);letter-spacing:.08em;white-space:nowrap}.subfilters{display:flex;gap:25px;overflow-x:auto;scrollbar-width:none;margin:-5px 0 24px;border-bottom:1px solid var(--line)}.subfilters::-webkit-scrollbar,.categorybar::-webkit-scrollbar{display:none}.subfilters button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 0;color:var(--muted);white-space:nowrap;font-size:14px}.subfilters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);font-weight:600}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}.product{display:block;text-align:left;background:none;border:0;padding:0;min-width:0;width:100%}.art{display:block;position:relative;overflow:hidden;background:var(--soft);aspect-ratio:4/5}.art img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.product:hover .art img,.product:focus-visible .art img{transform:scale(1.035)}.sample{position:absolute;bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:9px;line-height:1.3;letter-spacing:.035em;background:#faf8f2ef;color:var(--ink);padding:4px 6px}.product-caption{display:flex;align-items:start;justify-content:space-between;gap:8px;padding-top:12px}.product-caption i{font-size:12px;margin-top:8px}.product .product-name{display:block;font-family:var(--serif);font-weight:500;line-height:1.04;font-size:clamp(23px,2.25vw,30px)}.product .material{display:block;color:var(--muted);font-size:13px;margin-top:4px}.product .price{display:block;margin-top:6px;font-size:15px}.product[hidden]{display:none}.catalog{padding-bottom:35px}.studio{display:grid;grid-template-columns:1.06fr .94fr;background:var(--ink);color:var(--paper);align-items:stretch}.studio picture{display:block;min-height:440px}.studio img{width:100%;height:100%;object-fit:cover}.studio-copy{padding:clamp(36px,6vw,90px);display:flex;flex-direction:column;justify-content:center}.studio .eyebrow{color:#d6c08d}.studio-copy h2{max-width:12ch}.studio-copy p{margin:20px 0 0;max-width:450px;color:#eee9dd}.studio .under{margin-top:25px;color:var(--paper);border-color:#faf8f270}.studio .under:hover{color:#d6c08d}.footer{background:var(--soft);color:var(--ink);padding:48px 0 22px}.footgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:35px}.footgrid a{display:block;margin:6px 0}.footlogo{width:145px;height:auto}.footgrid p{color:var(--muted);margin:8px 0}.social{display:flex;gap:12px;margin-top:14px}.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);font-size:19px;margin:0}.copyright{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:12px;color:var(--muted)}.drawer{display:none}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;z-index:99;background:white;padding:10px}
+/* Product detail: native dialog keeps focus inside and preserves page position. */
+.product-dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(940px,calc(100% - 48px));max-height:calc(100% - 48px);max-width:none;overflow:hidden;opacity:0;transform:translateY(12px) scale(.985);transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}.product-dialog.visible{opacity:1;transform:none}.product-dialog::backdrop{background:#10251cb3;opacity:0;transition:opacity .25s}.product-dialog.visible::backdrop{opacity:1}.dialog-shell{display:flex;flex-direction:column;max-height:calc(100dvh - 48px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px 25px;border-bottom:1px solid var(--line);flex-shrink:0}.dialog-head small{color:var(--muted)}.dialog-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,38px);overflow-y:auto;overscroll-behavior:contain;padding:25px;min-height:0}.dialog-body .art{width:100%;align-self:start}.gallery{min-width:0}.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.thumbs button{padding:2px;border:1px solid var(--line);background:none;width:62px;height:62px}.thumbs button[aria-pressed=true]{border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}.dialog-info h2{font-size:clamp(38px,4vw,56px)}.dialog-info .price{font-size:22px;margin:12px 0}.dialog-info .description{color:var(--muted);font-size:15px}.spec{margin:21px 0;border-top:1px solid var(--line)}.spec div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.spec strong{text-align:right;font-weight:500}.quantity{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}.stepper{display:flex;align-items:center;border:1px solid var(--line)}.stepper button{width:40px;height:40px;border:0;background:none}.stepper button:disabled{opacity:.35;cursor:default}.stepper output{min-width:30px;text-align:center;font-variant-numeric:tabular-nums}.dialog-actions{border-top:1px solid var(--line);padding:16px 25px 20px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}.dialog-actions .btn{width:100%}.dialog-note{font-size:12px;color:var(--muted);text-align:center}.dialog-actions .fa-whatsapp{font-size:19px}
+@media(max-width:1050px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:14px}.logo{width:155px}.links{gap:15px}.contact-link span{display:none}}
+@media(max-width:760px){.top{font-size:9px;letter-spacing:.08em}.nav{height:60px;display:grid;grid-template-columns:44px 1fr 44px;gap:8px}.nav .logo{justify-self:center;width:150px}.menu{display:grid;grid-column:1;grid-row:1}.nav .links{display:none}.contact-link{grid-column:3;grid-row:1;justify-content:center;width:44px;height:44px}.categorybar{display:flex;align-items:center;gap:24px;overflow:auto;scrollbar-width:none;padding:0 20px;border-top:1px solid var(--line);font-size:14px}.categorybar a{padding:10px 0}.categorybar a:after{bottom:0;height:2px}.categorybar a:not(.active){color:var(--muted)}.hero{grid-template-columns:1fr;gap:14px;padding-top:20px;padding-bottom:18px}.hero .eyebrow{display:none}.hero-copy{padding:0}.hero h1{font-size:clamp(48px,10vw,64px)}.hero-copy p{font-size:15px;margin:13px 0 15px}.hero picture img{height:clamp(135px,36vw,210px);object-position:center 43%}.hero-note{font-size:9px}.collection-head{align-items:start;gap:9px;flex-wrap:wrap;margin-bottom:18px}.collection-head h2{font-size:44px}.collection-head p{font-size:14px;max-width:100%}.collection-title{flex:1}.count{margin-top:32px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}.product .product-name{display:block;font-family:var(--serif);font-weight:500;line-height:1.04;font-size:24px}.product .material{font-size:12px}.product .price{font-size:14px}.sample{font-size:8px;bottom:5px;left:5px;max-width:calc(100% - 10px)}.subfilters{gap:19px}.studio{grid-template-columns:1fr}.studio picture{min-height:0}.studio img{height:290px}.studio-copy{padding:33px 20px 43px}.footgrid{grid-template-columns:1fr 1fr;gap:24px}.footgrid>div:first-child{grid-column:span 2}.footlogo{width:132px}.drawer{display:flex;position:fixed;inset:0;background:var(--paper);z-index:30;flex-direction:column;visibility:hidden;transform:translateX(100%);opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .28s,visibility 0s linear .38s;overflow:hidden}.drawer.open{visibility:visible;transform:translateX(0);opacity:1;transition-delay:0s}.drawer-head{display:flex;justify-content:space-between;align-items:center;flex:none;padding:14px 22px;border-bottom:1px solid var(--line)}.drawer-nav{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:12px 22px;gap:0}.drawer-nav a{font:30px var(--serif);border-bottom:1px solid var(--line);padding:11px 0;display:flex;align-items:center;justify-content:space-between}.drawer-nav i{font-size:12px}.drawer-footer{flex:none;background:var(--soft);padding:18px 22px max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.drawer-slogan{font:italic 27px var(--serif);margin-bottom:8px}.drawer-contact{display:flex;gap:10px;align-items:center;font-size:15px;padding:5px 0}.drawer #close:focus:not(:focus-visible){outline:none}.product-dialog{width:100%;height:100%;max-height:none;margin:0;inset:0;transform:translateY(100%);opacity:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}.product-dialog.visible{transform:translateY(0)}.dialog-shell{height:100%;height:100dvh;max-height:none}.dialog-head{padding:8px 14px 8px 20px}.dialog-body{display:block;flex:1;padding:16px 20px 24px}.dialog-body .art{max-width:420px;margin:auto;aspect-ratio:4/5}.dialog-info{padding-top:22px}.dialog-info h2{font-size:45px}.dialog-actions{padding:12px 20px max(12px,env(safe-area-inset-bottom));gap:5px}.dialog-note{font-size:11px}.dialog-actions .btn{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ===================================================================
+   ADDED FOR THE LARAVEL BUILD
+   =================================================================== */
+
+/* Dark theme — toggled via [data-theme="dark"] on <html>, persisted in
+   localStorage. Most rules are token-driven, so flipping these cascades. */
+html[data-theme="dark"]{
+  --paper:#12221b;
+  --ink:#f3efe6;
+  --muted:#9aa196;
+  --line:#2c3d34;
+  --gold:#c9a24b;
+  --soft:#1b2d24;
+}
+html[data-theme="dark"] .sample{background:#12221bef;color:var(--ink)}
+html[data-theme="dark"] .studio-copy p{color:var(--ink)}
+html[data-theme="dark"] .skip:focus{background:var(--soft);color:var(--ink)}
+
+/* Theme toggle button (sits in the header / drawer) */
+.theme-toggle{display:grid;place-items:center;background:none;border:0;width:44px;height:44px;padding:0;font-size:18px;flex-shrink:0;color:inherit}
+.theme-toggle .fa-sun{display:none}
+html[data-theme="dark"] .theme-toggle .fa-moon{display:none}
+html[data-theme="dark"] .theme-toggle .fa-sun{display:inline-block}
+@media(max-width:760px){.theme-toggle{width:40px;height:40px}}
+
+/* Right-side header group (theme toggle + contact). Public page has no
+   Bootstrap, so this needs real flex rather than utility classes. */
+.nav-actions{display:flex;align-items:center;gap:6px}
+@media(max-width:760px){
+  /* On phones the header is a tight 44/1fr/44 grid; keep contact in the last
+     column and move the theme toggle into the drawer instead. */
+  .nav > .nav-actions{grid-column:3;grid-row:1;justify-content:flex-end}
+  .nav > .nav-actions .theme-toggle{display:none}
+}
+
+/* Flash toast container (shared with admin via app.js) */
+.toast-stack{position:fixed;z-index:120;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--paper);padding:12px 16px;font-size:14px;box-shadow:0 10px 30px #0003;border-left:3px solid var(--gold);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:none}
+.toast.toast-error{border-left-color:#c0523f}
+.toast.toast-success{border-left-color:#4f8a5c}
+
+/* Placeholder for products without a photo yet */
+.art-empty{display:grid;place-items:center;color:var(--line);font-size:34px}
+.art-empty .fa-image,.art-empty i{font-size:34px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ===================================================================
+   UNIFORM PRODUCT CARDS
+   The grid already stretches every card in a row to the same height; this
+   reserves two lines for the product name so the material + price rows line
+   up across the row no matter how long the title is. Names longer than two
+   lines are clamped with an ellipsis.
+   =================================================================== */
+.products .product .product-name{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+  overflow:hidden;min-height:2.08em; /* 2 lines at line-height 1.04 */
+}
+
+/* ===================================================================
+   PRODUCT IMAGERY — cut-out (transparent) photos on a CSS background + shadow
+   Export each product as a transparent PNG with NO background and NO baked-in
+   shadow, all at the same proportion. The background colour, the breathing
+   room, and the drop shadow all come from here — change these three variables
+   to restyle every product at once. object-fit:contain keeps any proportion
+   centred without cropping.
+   =================================================================== */
+:root{
+  --product-bg:#e9d3bf;                         /* colour behind the product */
+  --product-pad:12%;                            /* space around the product   */
+  --product-shadow:0 16px 22px rgba(23,55,43,.22); /* CSS drop shadow         */
+  --product-shadow:-15px 5px 5px #8a4b2a94; /* CSS drop shadow         */
+  
+}
+html[data-theme="dark"]{
+  --product-bg:#1b2d24;
+  --product-shadow:0 16px 24px rgba(0,0,0,.5);
+}
+/* .art{background:var(--product-bg)} */
+.art{
+    background: radial-gradient(
+        ellipse at 65% 25%,
+        #f5e8d8 0%,
+        #ead5bd 45%,
+        #dfc2a3 100%
+    );
+}
+.art img{object-fit:contain;padding:var(--product-pad);
+   filter:drop-shadow(var(--product-shadow));
+   /* filter: drop-shadow(-10px 18px 18px rgba(92, 61, 33, 0.18)); */
+}
